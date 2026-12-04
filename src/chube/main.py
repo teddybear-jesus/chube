@@ -41,6 +41,6 @@ for a in arrival_data:
     platform = a["platformName"].split(" - ")[1]
     destination = a["destinationName"].removesuffix("Underground Station")
     timeToStation = a["timeToStation"]
-    print(f"{platform} for the {lineName} line service to {destination}")
+    print(f"{platform} for the {cardinal_bound} {lineName} line service to {destination}")
     print(f"The train will arrive in {int(timeToStation / 60)} minutes")
 # print(json.dumps(arrival_data, indent=4))
