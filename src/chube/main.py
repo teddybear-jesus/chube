@@ -16,7 +16,6 @@ def search_stations(query: str, modes: None|str = None, max_results: int = 1) ->
         children = get_station_data(response.json()["matches"][0]["id"])["children"]
         for child in children:
             if child["modes"] == ["tube"]:
-                print(child["commonName"])
                 return child["id"], child["commonName"]
     return response.json()["matches"][0]["id"], response.json()["matches"][0]["name"]
 
@@ -55,6 +54,8 @@ for a in arrival_data[:5]:
     cardinal_bound = a["platformName"].split(" - ")[0]
     platform = a["platformName"].split(" - ")[1]
     destination = a["destinationName"].removesuffix(" Underground Station")
-    timeToStation = a["timeToStation"]
-    print(f"{platform} for the {cardinal_bound} {lineName} line service to {destination}")
-    print(f"The train will arrive in {int(timeToStation / 60)} minutes")
+    timeToStation = int(a["timeToStation"] / 60)
+    if timeToStation == 0:
+        print(f"Due: {platform} ({cardinal_bound}) - {lineName} line service to {destination}")
+    else:
+        print(f"{timeToStation} mins: {platform} ({cardinal_bound}) - {lineName} line service to {destination}")
