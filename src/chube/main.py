@@ -7,10 +7,11 @@ import requests
 dotenv.load_dotenv(".env")
 TFL_KEY = os.getenv("TFL_KEY")
 
-def search_stations(query: str, modes=None):
+def search_stations(query: str, modes=None, max_results=1):
     params = {}
     if modes:
         params["modes"] = ",".join(modes)
+    params["maxResults"] = max_results
     response = requests.get(
         f"https://api.tfl.gov.uk/StopPoint/Search/{query}",
         params=params,
@@ -29,11 +30,13 @@ def get_arrivals(id: str) -> str:
     response = requests.get(f"https://api.tfl.gov.uk/StopPoint/{id}/Arrivals")
     return response.json()
 
+station_input = input("Input desired chube station: ")
+search = search_stations(station_input, ["tube"])
+station_match_id, station_match_name = search["matches"][0]["id"], search["matches"][0]["name"]
 
-# search = search_stations("holloway road", ["tube"])
 # crowding = get_crowding("940GZZLUHWY", "piccadilly")
 # station_data = get_station_data("940GZZLUHWY")
-arrival_data = get_arrivals("940GZZLUHWY")
+arrival_data = get_arrivals(station_match_id)
 arrival_data.sort(key=lambda x: x['timeToStation'], reverse=False)
 for a in arrival_data:
     lineName = a["lineName"]
