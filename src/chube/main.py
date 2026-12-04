@@ -34,4 +34,12 @@ def get_arrivals(id: str) -> str:
 # crowding = get_crowding("940GZZLUHWY", "piccadilly")
 # station_data = get_station_data("940GZZLUHWY")
 arrival_data = get_arrivals("940GZZLUHWY")
-print(json.dumps(arrival_data, indent=4))
+for a in arrival_data:
+    lineName = a["lineName"]
+    cardinal_bound = a["platformName"].split(" - ")[0]
+    platform = a["platformName"].split(" - ")[1]
+    destination = a["destinationName"].removesuffix("Underground Station")
+    timeToStation = a["timeToStation"]
+    print(f"{platform} for the {lineName} line service to {destination}")
+    print(f"The train will arrive in {int(timeToStation / 60)} minutes")
+# print(json.dumps(arrival_data, indent=4))
