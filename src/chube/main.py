@@ -1,10 +1,6 @@
-import os
+import sys
 
-import dotenv
 import requests
-
-dotenv.load_dotenv(".env")
-TFL_KEY = os.getenv("TFL_KEY")
 
 def search_stations(query: str, modes=None, max_results=1) -> list[dict]:
     params = {}
@@ -29,7 +25,9 @@ def get_arrivals(id: str) -> str:
     response = requests.get(f"https://api.tfl.gov.uk/StopPoint/{id}/Arrivals")
     return response.json()
 
-station_input = input("Input desired chube station: ")
+args = sys.argv[1:]
+
+station_input = args[0]
 matches = search_stations(station_input, ["tube"])
 while not matches:
     print("No matching station found, try again.")
@@ -39,7 +37,8 @@ while not matches:
 station_match_id, station_match_name = matches[0]["id"], matches[0]["name"]
 
 crowd_capacity = get_crowding(station_match_id)
-print(f"{station_match_name} is at {crowd_capacity}% crowd capacity.")
+if crowd_capacity > 0:
+    print(f"{station_match_name} is at {crowd_capacity}% crowd capacity.")
 
 arrival_data = get_arrivals(station_match_id)
 arrival_data.sort(key=lambda x: x['timeToStation'], reverse=False)
