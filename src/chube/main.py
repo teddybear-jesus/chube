@@ -13,14 +13,11 @@ def search_stations(query: str, modes=None, max_results=1) -> list[dict]:
     params["maxResults"] = max_results
     response = requests.get(
         f"https://api.tfl.gov.uk/StopPoint/Search/{query}",
-        params=params,
+        params=params
     )
-    if len(response.json()["matches"]) < 1:
-        print("No matching station found")
-    else:
-        return response.json()["matches"]
+    return response.json()["matches"]
 
-def get_crowding(id: str) -> int:
+def get_crowding(id: str):
     response = requests.get(f"https://api.tfl.gov.uk/crowding/{id}/Live")
     return int(response.json()["percentageOfBaseline"] * 100)
 
@@ -34,7 +31,7 @@ def get_arrivals(id: str) -> str:
 
 station_input = input("Input desired chube station: ")
 matches = search_stations(station_input, ["tube"])
-while len(matches) < 1:
+while not matches:
     print("No matching station found, try again.")
     station_input = input("Input desired chube station: ")
     matches = search_stations(station_input, ["tube"])
@@ -50,7 +47,7 @@ for a in arrival_data[:5]:
     lineName = a["lineName"]
     cardinal_bound = a["platformName"].split(" - ")[0]
     platform = a["platformName"].split(" - ")[1]
-    destination = a["destinationName"].removesuffix("Underground Station")
+    destination = a["destinationName"].removesuffix(" Underground Station")
     timeToStation = a["timeToStation"]
     print(f"{platform} for the {cardinal_bound} {lineName} line service to {destination}")
     print(f"The train will arrive in {int(timeToStation / 60)} minutes")
