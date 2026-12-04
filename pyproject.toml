@@ -1,7 +1,7 @@
 [project]
 name = "chube"
-version = "0.1.0"
-description = "Add your description here"
+version = "0.2.0"
+description = "Prints incoming trains at TFL tube stations"
 readme = "README.md"
 authors = [
     { name = "teddybear-jesus", email = "chris@nocturnalia.xyz" }
