@@ -34,6 +34,7 @@ def get_arrivals(id: str) -> str:
 # crowding = get_crowding("940GZZLUHWY", "piccadilly")
 # station_data = get_station_data("940GZZLUHWY")
 arrival_data = get_arrivals("940GZZLUHWY")
+arrival_data.sort(key=lambda x: x['timeToStation'], reverse=False)
 for a in arrival_data:
     lineName = a["lineName"]
     cardinal_bound = a["platformName"].split(" - ")[0]
